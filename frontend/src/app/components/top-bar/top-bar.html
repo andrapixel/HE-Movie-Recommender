@@ -1,0 +1,30 @@
+<header class="top-bar">
+  <div class="brand">
+    <span class="logo">🔒</span>
+    <span class="brand-text">HE Recommender</span>
+  </div>
+
+  @if (profile(); as p) {
+    <nav class="links">
+      <a routerLink="/browse" routerLinkActive="active">Browse</a>
+      <a routerLink="/watchlist" routerLinkActive="active">
+        Watchlist
+        @if (watchCount().length > 0) {
+          <span class="badge">{{ watchCount().length }}</span>
+        }
+      </a>
+      <a routerLink="/demo" routerLinkActive="active">Pipeline demo</a>
+    </nav>
+
+    <div class="user-chip" [style.--chip-color]="p.color">
+      <div class="dot"></div>
+      <div class="info">
+        <div class="name">{{ p.display_name }}</div>
+        <div class="mode">{{ p.privacy_mode }}</div>
+      </div>
+      <button type="button" class="logout" (click)="logout()">sign out</button>
+    </div>
+  } @else {
+    <div class="muted">Not signed in</div>
+  }
+</header>

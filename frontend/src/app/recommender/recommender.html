@@ -1,0 +1,94 @@
+<div class="page">
+  <header class="hero">
+    <h1>HE Recommender</h1>
+    <p class="subtitle">
+      Privacy-preserving movie recommendations. Your preference vector is
+      encrypted with CKKS homomorphic encryption — the server computes
+      recommendations entirely over ciphertext and never sees your data.
+    </p>
+  </header>
+
+  <section class="card control-card">
+    <div class="field">
+      <label for="user-select">Select a user profile</label>
+      <select
+        id="user-select"
+        [(ngModel)]="selectedUserId"
+        [disabled]="loading()"
+      >
+        @for (user of users; track user.id) {
+          <option [ngValue]="user.id">{{ user.label }}</option>
+        }
+      </select>
+    </div>
+    <button
+      class="primary-btn"
+      type="button"
+      (click)="getRecommendations()"
+      [disabled]="loading()"
+    >
+      @if (loading()) {
+        <span class="spinner" aria-hidden="true"></span>
+        Encrypting…
+      } @else {
+        Encrypt & Recommend
+      }
+    </button>
+  </section>
+
+  <section class="card pipeline-card">
+    <h2>Pipeline</h2>
+    <ol class="pipeline">
+      @for (step of steps; track $index; let i = $index) {
+        <li
+          class="step"
+          [class.active]="activeStep() > i"
+          [class.current]="activeStep() === i + 1 && loading()"
+        >
+          <div class="step-dot">{{ i + 1 }}</div>
+          <div class="step-label">{{ step }}</div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  @if (error()) {
+    <section class="card error-card">
+      <strong>Error:</strong> {{ error() }}
+    </section>
+  }
+
+  @if (results().length > 0) {
+    <section class="card results-card">
+      <div class="results-header">
+        <h2>Top-10 Recommendations</h2>
+        <div class="badges">
+          @if (inferenceTime() !== null) {
+            <span class="badge time-badge">
+              HE inference: {{ inferenceTime() }}s
+            </span>
+          }
+          <span class="badge privacy-badge">
+            🔒 Privacy guaranteed — server never saw plaintext
+          </span>
+        </div>
+      </div>
+      <ul class="results-list">
+        @for (rec of results(); track rec.item_id; let i = $index) {
+          <li class="result-item">
+            <div class="rank">{{ rec.rank }}</div>
+            <div class="result-body">
+              <div class="title">{{ rec.title }}</div>
+              <div class="bar-row">
+                <div class="bar-track">
+                  <div class="bar-fill" [style.width]="scoreWidth(rec.score)"></div>
+                </div>
+                <div class="score">{{ rec.score.toFixed(4) }}</div>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>

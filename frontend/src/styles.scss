@@ -1,0 +1,11 @@
+/* Global styles — applied across all routes. */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #0f1729;
+  color: #e6ecff;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }

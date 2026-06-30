@@ -1,0 +1,86 @@
+<aside class="for-you">
+  <header>
+    <h2>For you</h2>
+    @if (profile(); as p) {
+      <span class="config-pill" [style.--pill-color]="p.color">
+        <span class="dot"></span>{{ p.privacy_mode }}
+      </span>
+    }
+  </header>
+
+  @if (isEncrypted()) {
+    <div class="zk-banner">
+      🔐 Encryption &amp; decryption run in your browser. The server receives
+      only ciphertext — your watchlist never leaves this device.
+    </div>
+  }
+
+  @if (keyGenerating()) {
+    <div class="loading">Generating your CKKS key pair in-browser…</div>
+  }
+
+  @if (metrics(); as m) {
+    <div class="metrics">
+      <span class="metric">
+        <span class="k">Privacy</span>
+        <span class="v">{{ profile()?.privacy_mode }}</span>
+      </span>
+      <span class="metric">
+        <span class="k">{{ isEncrypted() ? 'Encrypt (browser)' : 'Encrypt' }}</span>
+        <span class="v">{{ m.encrypt_seconds * 1000 | number:'1.0-0' }} ms</span>
+      </span>
+      <span class="metric">
+        <span class="k">{{ isEncrypted() ? 'Inference (server)' : 'Inference' }}</span>
+        <span class="v">{{ m.inference_seconds * 1000 | number:'1.0-0' }} ms</span>
+      </span>
+      <span class="metric">
+        <span class="k">Watchlist</span>
+        <span class="v">{{ m.watchlist_size }} item{{ m.watchlist_size === 1 ? '' : 's' }}</span>
+      </span>
+      @if (isEncrypted() && bandwidth(); as bw) {
+        <span class="metric">
+          <span class="k">Ciphertext up</span>
+          <span class="v">{{ formatBytes(bw.up) }}</span>
+        </span>
+        <span class="metric">
+          <span class="k">Ciphertext down</span>
+          <span class="v">{{ formatBytes(bw.down) }}</span>
+        </span>
+      }
+    </div>
+  }
+
+  @if (error(); as e) {
+    <div class="err">⚠ {{ e }}</div>
+  }
+
+  @if (loading() && results().length === 0) {
+    <div class="loading">Computing recommendations…</div>
+  }
+
+  @if (results().length > 0) {
+    <ol class="list">
+      @for (rec of results(); track rec.item_id) {
+        <li>
+          <div class="rank">{{ rec.rank }}</div>
+          <div class="body">
+            <div class="title">{{ rec.title }}</div>
+            @if (rec.genres.length > 0) {
+              <div class="genres">
+                @for (g of rec.genres.slice(0, 3); track g) {
+                  <span class="g">{{ g }}</span>
+                }
+              </div>
+            }
+            <div class="bar-row">
+              <div class="bar-track">
+                <div class="bar-fill" [style.width]="scoreWidth(rec.score)"></div>
+              </div>
+              <div class="score">{{ rec.score.toFixed(3) }}</div>
+            </div>
+          </div>
+        </li>
+      }
+    </ol>
+  }
+</aside>

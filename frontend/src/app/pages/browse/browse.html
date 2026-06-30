@@ -1,0 +1,80 @@
+<section class="browse">
+  <div class="catalog">
+    <header class="catalog-header">
+      <div>
+        <h1>Browse</h1>
+        <p class="muted">
+          Add movies to your watchlist — recommendations update live using
+          the privacy mode for your profile.
+        </p>
+      </div>
+      <input
+        type="search"
+        class="search"
+        placeholder="Search titles…"
+        [value]="query()"
+        (input)="query.set($any($event.target).value)"
+      />
+    </header>
+
+    @if (loading()) {
+      <div class="state">Loading catalogue…</div>
+    } @else if (error()) {
+      <div class="state err">⚠ {{ error() }}</div>
+    } @else if (data(); as d) {
+      <nav class="genre-bar">
+        <button
+          type="button"
+          [class.active]="activeGenre() === null"
+          (click)="setGenre(null)"
+        >All</button>
+        @for (g of d.genres; track g) {
+          <button
+            type="button"
+            [class.active]="activeGenre() === g"
+            (click)="setGenre(g)"
+          >{{ g }}</button>
+        }
+      </nav>
+
+      @for (genre of visibleGenres(); track genre) {
+        @if (moviesFor(genre).length > 0) {
+          <section class="row">
+            <h2>{{ genre }}</h2>
+            <div class="tiles">
+              @for (m of moviesFor(genre); track m.id) {
+                <article class="tile" [class.watched]="isWatched(m.id)">
+                  <div class="poster">
+                    <span class="poster-letter">{{ m.title.charAt(0) }}</span>
+                  </div>
+                  <div class="tile-body">
+                    <div class="t-title" [title]="m.title">{{ m.title }}</div>
+                    <div class="t-genres">
+                      @for (g of m.genres.slice(0, 2); track g) {
+                        <span class="g">{{ g }}</span>
+                      }
+                    </div>
+                    <button
+                      type="button"
+                      class="watch-btn"
+                      [class.added]="isWatched(m.id)"
+                      (click)="toggle(m)"
+                    >
+                      @if (isWatched(m.id)) {
+                        ✓ On watchlist
+                      } @else {
+                        + Add to watchlist
+                      }
+                    </button>
+                  </div>
+                </article>
+              }
+            </div>
+          </section>
+        }
+      }
+    }
+  </div>
+
+  <app-for-you></app-for-you>
+</section>

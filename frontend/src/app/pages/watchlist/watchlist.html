@@ -1,0 +1,44 @@
+<section class="watchlist-page">
+  <div class="left">
+    <header>
+      <div>
+        <h1>Your watchlist</h1>
+        <p class="muted">
+          Every change here re-runs the recommendation pipeline on the right
+          using the privacy mode of your active profile.
+        </p>
+      </div>
+      @if (items().length > 0) {
+        <button type="button" class="clear-btn" (click)="clear()">Clear all</button>
+      }
+    </header>
+
+    @if (items().length === 0) {
+      <div class="empty">
+        <div class="empty-icon">🎬</div>
+        <div class="empty-title">Nothing on your watchlist yet</div>
+        <p>Recommendations on the right come from a seed profile until you add some movies.</p>
+        <button type="button" class="primary" (click)="goBrowse()">Browse movies</button>
+      </div>
+    } @else {
+      <ul class="list">
+        @for (m of items(); track m.id) {
+          <li>
+            <div class="thumb">{{ m.title.charAt(0) }}</div>
+            <div class="body">
+              <div class="title">{{ m.title }}</div>
+              <div class="genres">
+                @for (g of m.genres.slice(0, 4); track g) {
+                  <span class="g">{{ g }}</span>
+                }
+              </div>
+            </div>
+            <button type="button" class="remove" (click)="remove(m)">Remove</button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <app-for-you></app-for-you>
+</section>

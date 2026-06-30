@@ -1,0 +1,19 @@
+{
+  "name": "he-server",
+  "version": "0.1.0",
+  "description": "Node.js sidecar that performs CKKS homomorphic dot-product scoring. Pairs with the Angular client via node-seal so encryption and decryption happen in the browser only.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "verify": "node verify.js",
+    "benchmark": "node benchmark.js",
+    "benchmark:scaling": "node benchmark_scaling.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "node-seal": "^5.1.5"
+  }
+}

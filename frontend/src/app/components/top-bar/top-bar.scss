@@ -1,0 +1,106 @@
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 32px;
+  background: #0f1729;
+  border-bottom: 1px solid #25325a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: #e6ecff;
+
+  .logo { font-size: 1.2rem; }
+  .brand-text { letter-spacing: 0.02em; }
+}
+
+.links {
+  display: flex;
+  gap: 4px;
+  margin-left: 24px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #97a3c7;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover { color: #e6ecff; background: rgba(79, 142, 247, 0.08); }
+    &.active { color: #e6ecff; background: rgba(79, 142, 247, 0.18); }
+  }
+
+  .badge {
+    background: #4f8ef7;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+}
+
+.user-chip {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 8px;
+  border: 1px solid #2f3e6e;
+  border-radius: 999px;
+  background: rgba(22, 32, 58, 0.6);
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--chip-color, #4f8ef7);
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .name {
+    color: #e6ecff;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .mode {
+    color: #97a3c7;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .logout {
+    background: transparent;
+    border: 1px solid #2f3e6e;
+    color: #97a3c7;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+
+    &:hover { color: #ff6b81; border-color: #ff6b81; }
+  }
+}
+
+.muted {
+  margin-left: auto;
+  color: #97a3c7;
+  font-size: 0.85rem;
+}

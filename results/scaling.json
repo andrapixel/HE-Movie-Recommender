@@ -1,0 +1,362 @@
+{
+  "generated": "2026-05-23T22:30:30.533Z",
+  "params": {
+    "poly_modulus_degree": 8192,
+    "coeff_mod_bit_sizes": [
+      60,
+      40,
+      40,
+      60
+    ],
+    "scale_bits": 40
+  },
+  "slot_count": 4096,
+  "trials": 8,
+  "warmup": 2,
+  "n_items_sweep": {
+    "fixed_n_factors": 20,
+    "points": [
+      {
+        "n_items": 512,
+        "n_factors": 20,
+        "shards": 1,
+        "encrypt_ms": {
+          "mean": 137.72665643692017,
+          "std": 1.5752414539039516
+        },
+        "inference_ms": {
+          "mean": 91.26357305049896,
+          "std": 0.9161811534096644
+        },
+        "decrypt_ms": {
+          "mean": 2.529322862625122,
+          "std": 0.04181229313196765
+        },
+        "upload_bytes": 8914230,
+        "download_bytes": 313800,
+        "max_error": 3.564414607915012e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 1024,
+        "n_factors": 20,
+        "shards": 1,
+        "encrypt_ms": {
+          "mean": 136.82658338546753,
+          "std": 1.577571802915288
+        },
+        "inference_ms": {
+          "mean": 90.8575621843338,
+          "std": 0.7202202564281533
+        },
+        "decrypt_ms": {
+          "mean": 2.50836980342865,
+          "std": 0.02485087319694614
+        },
+        "upload_bytes": 8913302,
+        "download_bytes": 313798,
+        "max_error": 4.093942906902015e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 1682,
+        "n_factors": 20,
+        "shards": 1,
+        "encrypt_ms": {
+          "mean": 137.66301572322845,
+          "std": 1.1333620435582494
+        },
+        "inference_ms": {
+          "mean": 91.0182296037674,
+          "std": 0.8439276140847621
+        },
+        "decrypt_ms": {
+          "mean": 2.4940521717071533,
+          "std": 0.02536727133907357
+        },
+        "upload_bytes": 8913983,
+        "download_bytes": 313783,
+        "max_error": 3.607010523598575e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 2048,
+        "n_factors": 20,
+        "shards": 1,
+        "encrypt_ms": {
+          "mean": 137.20689618587494,
+          "std": 1.1385432698673066
+        },
+        "inference_ms": {
+          "mean": 91.00585925579071,
+          "std": 0.9921286051920786
+        },
+        "decrypt_ms": {
+          "mean": 2.500354290008545,
+          "std": 0.044424163499691985
+        },
+        "upload_bytes": 8914126,
+        "download_bytes": 313801,
+        "max_error": 4.449581791909907e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 3706,
+        "n_factors": 20,
+        "shards": 1,
+        "encrypt_ms": {
+          "mean": 137.40779197216034,
+          "std": 1.3013183404551558
+        },
+        "inference_ms": {
+          "mean": 91.13411962985992,
+          "std": 0.8016832146551016
+        },
+        "decrypt_ms": {
+          "mean": 2.528926968574524,
+          "std": 0.04582865583828424
+        },
+        "upload_bytes": 8913266,
+        "download_bytes": 313804,
+        "max_error": 4.391169605710843e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 4096,
+        "n_factors": 20,
+        "shards": 1,
+        "encrypt_ms": {
+          "mean": 137.17582786083221,
+          "std": 1.0432324638703436
+        },
+        "inference_ms": {
+          "mean": 91.00326025485992,
+          "std": 0.7663070050820838
+        },
+        "decrypt_ms": {
+          "mean": 2.4959583282470703,
+          "std": 0.02169422763643361
+        },
+        "upload_bytes": 8913634,
+        "download_bytes": 313837,
+        "max_error": 3.99692807739882e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 6144,
+        "n_factors": 20,
+        "shards": 2,
+        "encrypt_ms": {
+          "mean": 136.9555939435959,
+          "std": 0.8726467207710994
+        },
+        "inference_ms": {
+          "mean": 134.758864402771,
+          "std": 1.303984751923771
+        },
+        "decrypt_ms": {
+          "mean": 4.9607237577438354,
+          "std": 0.040367127082850465
+        },
+        "upload_bytes": 8913643,
+        "download_bytes": 627620,
+        "max_error": 4.492696292768272e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 8192,
+        "n_factors": 20,
+        "shards": 2,
+        "encrypt_ms": {
+          "mean": 136.83352613449097,
+          "std": 0.7593850734954478
+        },
+        "inference_ms": {
+          "mean": 134.87043237686157,
+          "std": 1.197137308373601
+        },
+        "decrypt_ms": {
+          "mean": 4.964770555496216,
+          "std": 0.04182419273738256
+        },
+        "upload_bytes": 8913783,
+        "download_bytes": 627519,
+        "max_error": 4.776128936789803e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 10681,
+        "n_factors": 20,
+        "shards": 3,
+        "encrypt_ms": {
+          "mean": 137.05996370315552,
+          "std": 0.7317682781844711
+        },
+        "inference_ms": {
+          "mean": 178.6075417995453,
+          "std": 1.1415634698775619
+        },
+        "decrypt_ms": {
+          "mean": 7.41699481010437,
+          "std": 0.06520036377975434
+        },
+        "upload_bytes": 8913852,
+        "download_bytes": 941451,
+        "max_error": 4.705504108581948e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 12288,
+        "n_factors": 20,
+        "shards": 3,
+        "encrypt_ms": {
+          "mean": 137.28970336914062,
+          "std": 1.0156499805036927
+        },
+        "inference_ms": {
+          "mean": 178.50655734539032,
+          "std": 1.1190142976486603
+        },
+        "decrypt_ms": {
+          "mean": 7.433911323547363,
+          "std": 0.06577156722628906
+        },
+        "upload_bytes": 8914207,
+        "download_bytes": 941345,
+        "max_error": 4.930508967770919e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 16384,
+        "n_factors": 20,
+        "shards": 4,
+        "encrypt_ms": {
+          "mean": 137.68926548957825,
+          "std": 1.0042701467035995
+        },
+        "inference_ms": {
+          "mean": 222.3099740743637,
+          "std": 0.9931786857984772
+        },
+        "decrypt_ms": {
+          "mean": 9.915901184082031,
+          "std": 0.07612218359178559
+        },
+        "upload_bytes": 8914008,
+        "download_bytes": 1255161,
+        "max_error": 5.398204649953442e-8,
+        "top10_overlap": 10
+      }
+    ]
+  },
+  "n_factors_sweep": {
+    "fixed_n_items": 4000,
+    "points": [
+      {
+        "n_items": 4000,
+        "n_factors": 10,
+        "shards": 1,
+        "encrypt_ms": {
+          "mean": 68.81341648101807,
+          "std": 0.7765031249351072
+        },
+        "inference_ms": {
+          "mean": 46.115718960762024,
+          "std": 0.4674447303946326
+        },
+        "decrypt_ms": {
+          "mean": 2.4871662855148315,
+          "std": 0.022880277591636664
+        },
+        "upload_bytes": 4457042,
+        "download_bytes": 313797,
+        "max_error": 3.439090856538485e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 4000,
+        "n_factors": 20,
+        "shards": 1,
+        "encrypt_ms": {
+          "mean": 137.50228655338287,
+          "std": 0.995977700294084
+        },
+        "inference_ms": {
+          "mean": 91.03890633583069,
+          "std": 0.6060320724721797
+        },
+        "decrypt_ms": {
+          "mean": 2.4977707862854004,
+          "std": 0.019255912896504985
+        },
+        "upload_bytes": 8913797,
+        "download_bytes": 313792,
+        "max_error": 4.710600531865339e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 4000,
+        "n_factors": 50,
+        "shards": 1,
+        "encrypt_ms": {
+          "mean": 343.6203646659851,
+          "std": 1.4559950857000599
+        },
+        "inference_ms": {
+          "mean": 228.09434354305267,
+          "std": 1.4717581735493535
+        },
+        "decrypt_ms": {
+          "mean": 2.4892446994781494,
+          "std": 0.02180484584167951
+        },
+        "upload_bytes": 22284163,
+        "download_bytes": 313791,
+        "max_error": 6.147876574491562e-8,
+        "top10_overlap": 10
+      },
+      {
+        "n_items": 4000,
+        "n_factors": 100,
+        "shards": 1,
+        "encrypt_ms": {
+          "mean": 686.5988436937332,
+          "std": 1.2740119658130082
+        },
+        "inference_ms": {
+          "mean": 455.3218021392822,
+          "std": 2.2192482487986047
+        },
+        "decrypt_ms": {
+          "mean": 2.5182290077209473,
+          "std": 0.03641998702905019
+        },
+        "upload_bytes": 44568341,
+        "download_bytes": 313780,
+        "max_error": 8.702310472230579e-8,
+        "top10_overlap": 10
+      }
+    ]
+  },
+  "ml1m_anchor": {
+    "n_items": 3706,
+    "n_factors": 20,
+    "shards": 1,
+    "encrypt_ms": {
+      "mean": 137.4859894514084,
+      "std": 1.1762466887269813
+    },
+    "inference_ms": {
+      "mean": 91.1525936126709,
+      "std": 0.7009051186529764
+    },
+    "decrypt_ms": {
+      "mean": 2.504786491394043,
+      "std": 0.020171011109668027
+    },
+    "upload_bytes": 8913719,
+    "download_bytes": 313743,
+    "max_error": 4.710334955415618e-8,
+    "top10_overlap": 10
+  }
+}

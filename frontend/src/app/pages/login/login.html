@@ -1,0 +1,33 @@
+<section class="login-page">
+  <header class="hero">
+    <h1>Sign in</h1>
+    <p class="subtitle">
+      Each profile below is one experimental configuration of the privacy
+      pipeline. Pick one to browse the catalogue and see how it behaves.
+    </p>
+  </header>
+
+  @if (loading()) {
+    <div class="state">Loading profiles…</div>
+  } @else if (error()) {
+    <div class="state err">⚠ {{ error() }}</div>
+  } @else {
+    <ul class="profile-grid">
+      @for (p of profiles(); track p.id) {
+        <li class="profile-card" (click)="select(p)" [style.--accent]="p.color">
+          <div class="avatar">{{ p.display_name.charAt(0) }}</div>
+          <div class="info">
+            <div class="name">{{ p.display_name }}</div>
+            <div class="mode">{{ p.privacy_mode }}</div>
+            <div class="tagline">{{ p.tagline }}</div>
+            <div class="params">{{ paramSummary(p) }}</div>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+
+  <footer class="foot">
+    <a routerLink="/demo">↗ Original pipeline animation demo</a>
+  </footer>
+</section>
